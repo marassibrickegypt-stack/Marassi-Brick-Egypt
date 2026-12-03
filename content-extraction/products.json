@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "catalogScope": {
+    "productCount": 1,
+    "hasDedicatedProductPages": false,
+    "verificationStatus": "verified",
+    "notes": "Only a single product entry ('Automated Cement Bricks') is published on the source website. No interlock pavers, hollow blocks, curbstones, multi-size tables, prices, compressive MPa figures, or unit weights exist on marassibrickegypt.com."
+  },
+  "products": [
+    {
+      "id": "automated-cement-bricks",
+      "category": {
+        "ar": "الطوب الإسمنتي",
+        "en": "Cement Bricks",
+        "verificationStatus": "verified_from_context"
+      },
+      "name": {
+        "ar": "الطوب الإسمنتي الآلي",
+        "en": "Automated Cement Bricks",
+        "sourceUrl": "https://marassibrickegypt.com/#products",
+        "verificationStatus": "verified"
+      },
+      "badge": {
+        "ar": "الأكثر مبيعاً",
+        "en": "Best Seller",
+        "sourceUrl": "https://marassibrickegypt.com/#products",
+        "verificationStatus": "verified"
+      },
+      "description": {
+        "ar": "نقدم لكم الطوب الإسمنتي الآلي المصنّع بأحدث الماكينات الأوتوماتيكية، والذي يتميز بالدقة العالية في الأبعاد والمتانة الفائقة.",
+        "en": "We offer automated cement bricks manufactured with the latest automatic machines, featuring high precision dimensions and superior durability.",
+        "sourceUrl": "https://marassibrickegypt.com/#products",
+        "verificationStatus": "verified"
+      },
+      "dimensions": {
+        "mainSizeLabel": {
+          "ar": "المقاس الرئيسي",
+          "en": "Main Size"
+        },
+        "mainSize": {
+          "ar": "25 × 12 × 6 سم",
+          "en": "25 × 12 × 6 cm",
+          "sourceUrl": "https://marassibrickegypt.com/#products",
+          "verificationStatus": "verified"
+        },
+        "additionalSizes": {
+          "value": null,
+          "verificationStatus": "missing",
+          "notes": "Label 'Main Size' implies other sizes may exist, but no secondary sizes are listed on the website."
+        }
+      },
+      "features": [
+        {
+          "ar": "أبعاد دقيقة ومتناسقة",
+          "en": "Precise & consistent dimensions",
+          "verificationStatus": "verified"
+        },
+        {
+          "ar": "مقاومة عالية للضغط",
+          "en": "High compression resistance",
+          "verificationStatus": "verified"
+        },
+        {
+          "ar": "مطابق للمواصفات",
+          "en": "Standards compliant",
+          "verificationStatus": "verified"
+        },
+        {
+          "ar": "جودة ثابتة",
+          "en": "Consistent quality",
+          "verificationStatus": "verified"
+        }
+      ],
+      "inventoryClaim": {
+        "title": {
+          "ar": "مخزون ضخم جاهز للتسليم",
+          "en": "Large Stock Ready for Delivery"
+        },
+        "description": {
+          "ar": "نحتفظ بمخزون كبير من منتجاتنا لضمان تلبية طلباتكم في أسرع وقت",
+          "en": "We maintain a large inventory to ensure your orders are fulfilled as quickly as possible"
+        },
+        "sourceUrl": "https://marassibrickegypt.com/#products",
+        "verificationStatus": "verified"
+      },
+      "images": [
+        {
+          "role": "product_showcase",
+          "originalSrc": "/assets/product-blocks-DwD0A7lx.jpg",
+          "resolvedUrl": "https://marassibrickegypt.com/assets/product-blocks-DwD0A7lx.jpg",
+          "alt": { "ar": "الطوب الإسمنتي الآلي", "en": "Automated Cement Bricks" },
+          "dimensionsPx": { "width": 1920, "height": 1280 },
+          "verificationStatus": "verified"
+        },
+        {
+          "role": "factory_inventory_banner",
+          "originalSrc": "/assets/factory-inventory-C0C_pwkK.jpg",
+          "resolvedUrl": "https://marassibrickegypt.com/assets/factory-inventory-C0C_pwkK.jpg",
+          "alt": { "ar": "مخزون ضخم جاهز للتسليم", "en": "Large Stock Ready for Delivery" },
+          "dimensionsPx": { "width": 1920, "height": 1280 },
+          "verificationStatus": "verified"
+        }
+      ],
+      "technicalSpecificationsMissingFromSource": {
+        "compressiveStrengthMpaOrKgCm2": { "value": null, "verificationStatus": "missing" },
+        "unitWeightKg": { "value": null, "verificationStatus": "missing" },
+        "waterAbsorptionPercent": { "value": null, "verificationStatus": "missing" },
+        "unitsPerPallet": { "value": null, "verificationStatus": "missing" },
+        "unitsPerSqm": { "value": null, "verificationStatus": "missing" },
+        "pricingPerThousandOrUnit": { "value": null, "verificationStatus": "missing" }
+      }
+    }
+  ]
+}

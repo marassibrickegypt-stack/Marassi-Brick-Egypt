@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "qualityClaims": [
+    {
+      "key": "products_f2",
+      "ar": "مقاومة عالية للضغط",
+      "en": "High compression resistance",
+      "sourceUrl": "https://marassibrickegypt.com/#products",
+      "verificationStatus": "verified"
+    },
+    {
+      "key": "products_f3",
+      "ar": "مطابق للمواصفات",
+      "en": "Standards compliant",
+      "sourceUrl": "https://marassibrickegypt.com/#products",
+      "verificationStatus": "verified"
+    },
+    {
+      "key": "products_f4",
+      "ar": "جودة ثابتة",
+      "en": "Consistent quality",
+      "sourceUrl": "https://marassibrickegypt.com/#products",
+      "verificationStatus": "verified"
+    },
+    {
+      "key": "about_p1",
+      "ar": "نحن نفخر بتقديم منتجات عالية الجودة تلبي أعلى معايير البناء والمتانة.",
+      "en": "We take pride in delivering high-quality products that meet the highest standards of construction and durability.",
+      "sourceUrl": "https://marassibrickegypt.com/#about",
+      "verificationStatus": "verified"
+    },
+    {
+      "key": "why_r4_desc",
+      "ar": "أسعار تنافسية مع الحفاظ على أعلى معايير الجودة",
+      "en": "Competitive prices while maintaining the highest quality standards",
+      "sourceUrl": "https://marassibrickegypt.com/#why-marassi",
+      "verificationStatus": "verified"
+    }
+  ],
+  "missingQualityAndLabDetails": {
+    "namedCertificationsIsoOrEcp": {
+      "value": null,
+      "verificationStatus": "missing",
+      "notes": "Website states 'مطابق للمواصفات / Standards compliant' and 'highest quality standards' without citing any specific ISO, ASTM, EN, EOS, or Egyptian Code number."
+    },
+    "inHouseLaboratoryInfo": {
+      "value": null,
+      "verificationStatus": "missing",
+      "notes": "No mention of an internal testing laboratory, compression test equipment, or HBRC test certificates."
+    },
+    "downloadableTestReportsOrDatasheets": {
+      "value": null,
+      "verificationStatus": "missing"
+    }
+  }
+}

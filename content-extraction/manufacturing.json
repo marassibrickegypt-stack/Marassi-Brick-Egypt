@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "productionLinesCount": {
+    "rawValue": "3",
+    "ar": "خطوط إنتاج",
+    "en": "Production Lines",
+    "sourceUrl": "https://marassibrickegypt.com/#hero",
+    "verificationStatus": "verified"
+  },
+  "automatedManufacturingClaim": {
+    "title": { "ar": "التصنيع الآلي", "en": "Automated Manufacturing" },
+    "description": {
+      "ar": "خطوط إنتاج أوتوماتيكية متطورة تضمن جودة ثابتة وإنتاجية عالية",
+      "en": "Advanced automated production lines ensure consistent quality and high productivity"
+    },
+    "productContextStatement": {
+      "ar": "نقدم لكم الطوب الإسمنتي الآلي المصنّع بأحدث الماكينات الأوتوماتيكية، والذي يتميز بالدقة العالية في الأبعاد والمتانة الفائقة.",
+      "en": "We offer automated cement bricks manufactured with the latest automatic machines, featuring high precision dimensions and superior durability."
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#why-marassi",
+    "verificationStatus": "verified"
+  },
+  "rawMaterialClaim": {
+    "title": { "ar": "الجودة والمتانة", "en": "Quality & Durability" },
+    "description": {
+      "ar": "منتجات مصنعة من أجود الخامات لضمان أعلى درجات المتانة والصلابة",
+      "en": "Products made from the finest materials to ensure the highest levels of durability and strength"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#why-marassi",
+    "verificationStatus": "verified"
+  },
+  "dimensionalPrecisionClaim": {
+    "title": { "ar": "دقة الأبعاد", "en": "Dimensional Precision" },
+    "description": {
+      "ar": "أبعاد متناسقة في كل طوبة تسهّل عملية البناء وتوفر الوقت والجهد",
+      "en": "Consistent dimensions in every brick simplify construction and save time and effort"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#why-marassi",
+    "verificationStatus": "verified"
+  },
+  "mediaReferences": [
+    {
+      "originalSrc": "/assets/worker-factory-Duzgm5J-.jpg",
+      "resolvedUrl": "https://marassibrickegypt.com/assets/worker-factory-Duzgm5J-.jpg",
+      "dimensionsPx": { "width": 1920, "height": 1279 },
+      "section": "#about",
+      "verificationStatus": "verified"
+    },
+    {
+      "originalSrc": "/assets/marassi-hero-DHEX2oPj.jpg",
+      "resolvedUrl": "https://marassibrickegypt.com/assets/marassi-hero-DHEX2oPj.jpg",
+      "section": "#hero",
+      "verificationStatus": "verified"
+    }
+  ],
+  "missingTechnicalDetails": {
+    "dailyOrMonthlyProductionCapacity": { "value": null, "verificationStatus": "missing" },
+    "machineryBrandAndModel": { "value": null, "verificationStatus": "missing" },
+    "curingMethodAndCycleHours": { "value": null, "verificationStatus": "missing" },
+    "rawMaterialMixRatios": { "value": null, "verificationStatus": "missing" }
+  }
+}

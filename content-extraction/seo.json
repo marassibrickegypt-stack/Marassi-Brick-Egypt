@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "htmlDocumentMetadata": {
+    "htmlLang": "ar",
+    "htmlDir": "rtl",
+    "title": "مراسي | طوب إسمنتي آلي عالي الجودة",
+    "metaDescription": "شركة مراسي للطوب الإسمنتي الآلي - شريكك الموثوق في البناء. طوب إسمنتي عالي الجودة بأبعاد دقيقة ومتانة فائقة.https://marassibrickegypt.com/",
+    "metaAuthor": "مراسي",
+    "metaKeywords": "طوب إسمنتي, طوب آلي, مواد بناء, المراسي, طوب خرساني, مقاول, بناء",
+    "canonical": "https://marassi.sa",
+    "sourceUrl": "https://marassibrickegypt.com/",
+    "verificationStatus": "verified_with_conflicts"
+  },
+  "openGraph": {
+    "og:type": "website",
+    "og:locale": "ar_SA",
+    "og:title": "مراسي | طوب إسمنتي آلي عالي الجودة",
+    "og:description": "شركة مراسي للطوب الإسمنتي الآلي - شريكك الموثوق في البناء. طوب إسمنتي عالي الجودة بأبعاد دقيقة ومتانة فائقة.https://marassibrickegypt.com/",
+    "og:image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e3e00658-7523-447a-82bb-d79f4b081b39/id-preview-c6be6d23--660c9fcf-86c5-4981-955a-816f2a03d875.lovable.app-1772395428068.png"
+  },
+  "twitterCard": {
+    "twitter:card": "summary_large_image",
+    "twitter:title": "مراسي | طوب إسمنتي آلي عالي الجودة",
+    "twitter:description": "شركة مراسي للطوب الإسمنتي الآلي - شريكك الموثوق في البناء. طوب إسمنتي عالي الجودة بأبعاد دقيقة ومتانة فائقة.https://marassibrickegypt.com/",
+    "twitter:image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e3e00658-7523-447a-82bb-d79f4b081b39/id-preview-c6be6d23--660c9fcf-86c5-4981-955a-816f2a03d875.lovable.app-1772395428068.png"
+  },
+  "crawlDirectives": {
+    "robotsTxt": {
+      "statusCode": 200,
+      "rules": "Allow: / for Googlebot, Bingbot, Twitterbot, facebookexternalhit, and *",
+      "sitemapReferenced": false
+    },
+    "sitemapXml": {
+      "url": "https://marassibrickegypt.com/sitemap.xml",
+      "statusCode": 404,
+      "body": "Not found",
+      "verificationStatus": "missing"
+    },
+    "jsonLdStructuredData": {
+      "present": false,
+      "verificationStatus": "missing"
+    }
+  },
+  "seoConflictsIdentified": [
+    {
+      "field": "canonical",
+      "observedValue": "https://marassi.sa",
+      "issue": "Points to an unrelated Saudi domain (marassi.sa) instead of https://marassibrickegypt.com/.",
+      "severity": "high"
+    },
+    {
+      "field": "og:locale",
+      "observedValue": "ar_SA",
+      "issue": "Targets Saudi Arabia locale (ar_SA) whereas the business operates in El Saff City, Egypt (+20 phones, 'Made in Egypt').",
+      "severity": "medium"
+    },
+    {
+      "field": "description / og:description / twitter:description",
+      "observedValue": "...بأبعاد دقيقة ومتانة فائقة.https://marassibrickegypt.com/",
+      "issue": "Raw URL concatenated directly onto the end of the meta description sentence without spacing.",
+      "severity": "low"
+    },
+    {
+      "field": "metaAuthor & footerText vs content",
+      "observedValue": "Meta keywords include 'المراسي' whereas site copy consistently uses 'مراسي'.",
+      "severity": "low"
+    },
+    {
+      "field": "og:image / twitter:image",
+      "observedValue": "lovable.app R2 preview bucket PNG",
+      "issue": "References a third-party Lovable preview screenshot URL instead of an owned domain asset.",
+      "severity": "medium"
+    },
+    {
+      "field": "title & meta language switching",
+      "observedValue": "Arabic only in index.html; not updated dynamically on EN toggle",
+      "issue": "No dedicated English <title> or meta tags.",
+      "severity": "low"
+    }
+  ]
+}

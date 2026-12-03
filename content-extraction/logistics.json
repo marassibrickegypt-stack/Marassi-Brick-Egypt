@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "sectionHeader": {
+    "tag": { "ar": "خدمات التوصيل", "en": "Delivery Services" },
+    "title": { "ar": "التوصيل واللوجستيات", "en": "Delivery & Logistics" },
+    "description": {
+      "ar": "نوفر خدمات توصيل متكاملة تضمن وصول منتجاتنا إليك في أفضل حالة وفي الوقت المناسب",
+      "en": "We provide comprehensive delivery services ensuring our products reach you in the best condition and on time"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#logistics",
+    "verificationStatus": "verified"
+  },
+  "fleetHighlight": {
+    "title": { "ar": "أسطول نقل حديث", "en": "Modern Transport Fleet" },
+    "description": {
+      "ar": "شاحنات مرسيدس مجهزة بأحدث التقنيات لنقل آمن وسريع",
+      "en": "Mercedes trucks equipped with the latest technology for safe and fast transport"
+    },
+    "image": {
+      "originalSrc": "/assets/logistics-team-Bk12jiAX.jpg",
+      "resolvedUrl": "https://marassibrickegypt.com/assets/logistics-team-Bk12jiAX.jpg",
+      "dimensionsPx": { "width": 1920, "height": 1280 }
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#logistics",
+    "verificationStatus": "verified"
+  },
+  "capabilities": [
+    {
+      "id": "fleet",
+      "title": { "ar": "أسطول نقل متكامل", "en": "Complete Transport Fleet" },
+      "description": {
+        "ar": "أسطول حديث من الشاحنات المجهزة لنقل الطوب بأمان",
+        "en": "Modern fleet of trucks equipped for safe brick transport"
+      },
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "coverage",
+      "title": { "ar": "تغطية شاملة", "en": "Full Coverage" },
+      "description": {
+        "ar": "نصل إلى جميع المحافظات والمدن",
+        "en": "We reach all governorates and cities"
+      },
+      "relatedStatement": {
+        "ar": "توصيل سريع وآمن لجميع أنحاء الجمهورية بأسطول نقل حديث",
+        "en": "Fast and safe delivery across the country with a modern transport fleet",
+        "sourceUrl": "https://marassibrickegypt.com/#why-marassi"
+      },
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "commitment",
+      "title": { "ar": "التزام بالمواعيد", "en": "On-time Delivery" },
+      "description": {
+        "ar": "نحرص على التسليم في الوقت المحدد دون تأخير",
+        "en": "We ensure delivery on time without delays"
+      },
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "safety",
+      "title": { "ar": "تسليم آمن", "en": "Safe Delivery" },
+      "description": {
+        "ar": "طرق تحميل وتفريغ آمنة تحافظ على جودة المنتج",
+        "en": "Safe loading and unloading methods that preserve product quality"
+      },
+      "verificationStatus": "verified"
+    }
+  ],
+  "missingLogisticsDetails": {
+    "fleetVehicleCount": { "value": null, "verificationStatus": "missing" },
+    "truckPayloadTonsOrBricksPerLoad": { "value": null, "verificationStatus": "missing" },
+    "minimumOrderQuantity": { "value": null, "verificationStatus": "missing" },
+    "deliveryLeadTimeHoursOrDays": { "value": null, "verificationStatus": "missing" }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "sectionHeader": {
+    "tag": { "ar": "أين نخدم", "en": "Where We Serve" },
+    "title": { "ar": "مجالات التطبيق", "en": "Applications" },
+    "description": {
+      "ar": "منتجاتنا تخدم مختلف أنواع المشاريع الإنشائية",
+      "en": "Our products serve various types of construction projects"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#applications",
+    "verificationStatus": "verified"
+  },
+  "applicationCategories": [
+    {
+      "id": "residential",
+      "title": { "ar": "المشاريع السكنية", "en": "Residential Projects" },
+      "description": {
+        "ar": "فلل، عمائر سكنية، مجمعات سكنية",
+        "en": "Villas, residential buildings, housing complexes"
+      },
+      "image": {
+        "originalSrc": "/assets/app-residential-DihTD0sT.jpg",
+        "resolvedUrl": "https://marassibrickegypt.com/assets/app-residential-DihTD0sT.jpg",
+        "dimensionsPx": { "width": 800, "height": 608 }
+      },
+      "sourceUrl": "https://marassibrickegypt.com/#applications",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "commercial",
+      "title": { "ar": "المشاريع التجارية", "en": "Commercial Projects" },
+      "description": {
+        "ar": "مراكز تجارية، مكاتب، محلات",
+        "en": "Shopping centers, offices, stores"
+      },
+      "image": {
+        "originalSrc": "/assets/app-commercial-BxwOBAXi.jpg",
+        "resolvedUrl": "https://marassibrickegypt.com/assets/app-commercial-BxwOBAXi.jpg",
+        "dimensionsPx": { "width": 800, "height": 608 }
+      },
+      "sourceUrl": "https://marassibrickegypt.com/#applications",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "warehouses",
+      "title": { "ar": "المستودعات والمخازن", "en": "Warehouses & Storage" },
+      "description": {
+        "ar": "مستودعات صناعية، مخازن لوجستية",
+        "en": "Industrial warehouses, logistics storage"
+      },
+      "image": {
+        "originalSrc": "/assets/app-warehouse-DpweGBvi.jpg",
+        "resolvedUrl": "https://marassibrickegypt.com/assets/app-warehouse-DpweGBvi.jpg",
+        "dimensionsPx": { "width": 800, "height": 608 }
+      },
+      "sourceUrl": "https://marassibrickegypt.com/#applications",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "major-projects",
+      "title": { "ar": "المشاريع الكبرى", "en": "Major Projects" },
+      "description": {
+        "ar": "مشاريع حكومية، تطوير عقاري",
+        "en": "Government projects, real estate development"
+      },
+      "image": {
+        "originalSrc": "/assets/app-major-projects-Ck4HTcxk.jpg",
+        "resolvedUrl": "https://marassibrickegypt.com/assets/app-major-projects-Ck4HTcxk.jpg",
+        "dimensionsPx": { "width": 800, "height": 608 }
+      },
+      "sourceUrl": "https://marassibrickegypt.com/#applications",
+      "verificationStatus": "verified"
+    }
+  ],
+  "namedClientCaseStudiesOrInfrastructureList": {
+    "value": null,
+    "verificationStatus": "missing",
+    "notes": "Source website states '+99 Projects Completed' but does not name individual client projects, cities, or standalone infrastructure categories."
+  }
+}

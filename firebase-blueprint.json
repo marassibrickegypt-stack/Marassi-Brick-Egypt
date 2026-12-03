@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "DriveActivityLog": {
+      "title": "DriveActivityLog",
+      "description": "Audit log of Google Drive and Google Sheets synchronization actions performed by an authenticated admin user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who performed the Workspace operation."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "import_image",
+            "upload_asset",
+            "export_quotes",
+            "create_folder",
+            "rename_file",
+            "delete_file",
+            "create_spreadsheet",
+            "export_sheets",
+            "import_sheets",
+            "update_sheet"
+          ],
+          "description": "Type of Google Drive or Google Sheets action performed."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260,
+          "description": "Target Google Drive file, folder, or spreadsheet name."
+        },
+        "driveFileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Google Drive file or Google Spreadsheet ID."
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "MIME type of the Google Workspace item."
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Human-readable summary of the synchronization action."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the activity was recorded."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "action",
+        "fileName",
+        "driveFileId",
+        "createdAt"
+      ]
+    },
+    "SheetConnection": {
+      "title": "SheetConnection",
+      "description": "Saved Google Sheets spreadsheet connection and sync preference for an authenticated admin user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who linked the spreadsheet."
+        },
+        "spreadsheetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Google Spreadsheet ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Spreadsheet display title."
+        },
+        "spreadsheetUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Direct Google Sheets web URL."
+        },
+        "defaultTab": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Last selected worksheet tab title."
+        },
+        "syncTarget": {
+          "type": "string",
+          "enum": ["quotes", "products", "customers", "general"],
+          "description": "Primary operational dataset associated with this spreadsheet."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the spreadsheet connection was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the spreadsheet connection was last updated."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "spreadsheetId",
+        "title",
+        "syncTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/driveActivity/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/DriveActivityLog"
+      },
+      "description": "Per-user private log of Google Drive and Google Sheets imports, uploads, exports, renames, updates, and deletions."
+    },
+    "/users/{userId}/sheetConnections/{connectionId}": {
+      "schema": {
+        "$ref": "#/entities/SheetConnection"
+      },
+      "description": "Per-user private saved Google Sheets connections for quick workspace sync."
+    }
+  }
+}

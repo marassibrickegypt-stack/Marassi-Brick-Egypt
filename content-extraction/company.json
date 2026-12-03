@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "verificationSummary": {
+    "status": "partially_verified_with_naming_conflicts",
+    "notes": "Company name differs slightly across meta author, about text, logo alt text, copyright notice, and domain."
+  },
+  "companyName": {
+    "variants": [
+      {
+        "label": "Logo Alt / Brand Mark",
+        "ar": "MARASSI BRICK - شعار مراسي",
+        "en": "MARASSI BRICK",
+        "sourceUrl": "https://marassibrickegypt.com/#hero",
+        "verificationStatus": "verified"
+      },
+      {
+        "label": "Short Name (Meta & Intro)",
+        "ar": "شركة مراسي / مراسي",
+        "en": "Marassi",
+        "sourceUrl": "https://marassibrickegypt.com/#about",
+        "verificationStatus": "verified"
+      },
+      {
+        "label": "Meta Description Title",
+        "ar": "شركة مراسي للطوب الإسمنتي الآلي",
+        "en": null,
+        "sourceUrl": "https://marassibrickegypt.com/",
+        "verificationStatus": "verified"
+      },
+      {
+        "label": "Footer Copyright Legal-Style Name",
+        "ar": "شركة مراسي للطوب الإسمنتي",
+        "en": "Marassi Cement Brick Co.",
+        "sourceUrl": "https://marassibrickegypt.com/#contact",
+        "verificationStatus": "conflicting"
+      }
+    ],
+    "officialRegisteredLegalEntityName": {
+      "value": null,
+      "verificationStatus": "requires_manual_confirmation",
+      "reason": "Commercial registration / tax ID / S.A.E. or LLC legal suffix is not published on the source website."
+    }
+  },
+  "introduction": {
+    "ar": "شركة مراسي هي إحدى الشركات الرائدة في صناعة الطوب الإسمنتي الآلي. نحن نفخر بتقديم منتجات عالية الجودة تلبي أعلى معايير البناء والمتانة.",
+    "en": "Marassi is a leading company in automated cement brick manufacturing. We take pride in delivering high-quality products that meet the highest standards of construction and durability.",
+    "sourceUrl": "https://marassibrickegypt.com/#about",
+    "verificationStatus": "verified"
+  },
+  "historyAndMarketPresence": {
+    "ar": "مع خبرة تمتد لأكثر من 10 سنين، أصبحنا الشريك الموثوق للمقاولين والمطورين في مختلف أنحاء الجمهورية.",
+    "en": "With over 10 years of experience, we have become the trusted partner for contractors and developers across the country.",
+    "sourceUrl": "https://marassibrickegypt.com/#about",
+    "verificationStatus": "verified",
+    "foundingYear": {
+      "value": null,
+      "verificationStatus": "missing",
+      "reason": "Exact founding year is not stated; only '+10 years experience' is published."
+    }
+  },
+  "metrics": {
+    "yearsOfExperience": {
+      "rawValue": "+10",
+      "arLabel": "سنين خبرة",
+      "enLabel": "Years Experience",
+      "sourceUrl": "https://marassibrickegypt.com/#hero",
+      "verificationStatus": "verified"
+    },
+    "productionLines": {
+      "rawValue": "3",
+      "arLabel": "خطوط إنتاج",
+      "enLabel": "Production Lines",
+      "sourceUrl": "https://marassibrickegypt.com/#hero",
+      "verificationStatus": "verified"
+    },
+    "projectsCompleted": {
+      "rawValue": "+99",
+      "arLabel": "مشروع تم إنجازه",
+      "enLabel": "Projects Completed",
+      "sourceUrl": "https://marassibrickegypt.com/#hero",
+      "verificationStatus": "verified"
+    }
+  },
+  "vision": {
+    "title": { "ar": "رؤيتنا", "en": "Our Vision" },
+    "text": {
+      "ar": "أن نكون المرجع الأول في صناعة مواد البناء الإسمنتية في المنطقة",
+      "en": "To be the leading reference in cement building materials manufacturing in the region"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#about",
+    "verificationStatus": "verified"
+  },
+  "mission": {
+    "title": { "ar": "رسالتنا", "en": "Our Mission" },
+    "text": {
+      "ar": "تقديم منتجات إسمنتية عالية الجودة بأسعار تنافسية مع خدمة متميزة",
+      "en": "Providing high-quality cement products at competitive prices with excellent service"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#about",
+    "verificationStatus": "verified"
+  },
+  "values": {
+    "title": { "ar": "قيمنا", "en": "Our Values" },
+    "text": {
+      "ar": "الجودة، الموثوقية، الالتزام، والشراكة الحقيقية مع عملائنا",
+      "en": "Quality, reliability, commitment, and genuine partnership with our clients"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/#about",
+    "verificationStatus": "verified"
+  },
+  "positioning": {
+    "taglineBadge": {
+      "ar": "شريكك الموثوق في البناء",
+      "en": "Your Trusted Building Partner"
+    },
+    "slogan": {
+      "ar": "طوبة فوق طوبة… بنبني الثقة",
+      "en": "Brick by Brick… Building Trust"
+    },
+    "footerSummary": {
+      "ar": "شركة رائدة في صناعة الطوب الإسمنتي الآلي عالي الجودة. نلتزم بتقديم منتجات متميزة تلبي احتياجات المشاريع الإنشائية المختلفة.",
+      "en": "A leading company in high-quality automated cement brick manufacturing. We are committed to delivering outstanding products that meet the needs of various construction projects."
+    },
+    "originClaim": {
+      "ar": "صُنع بـ ❤️ في مصر",
+      "en": "Made with ❤️ in Egypt"
+    },
+    "sourceUrl": "https://marassibrickegypt.com/",
+    "verificationStatus": "verified"
+  }
+}

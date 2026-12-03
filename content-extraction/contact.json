@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "phonesAndWhatsapp": [
+    {
+      "id": "primary",
+      "displayNumber": "+20 100 670 6626",
+      "e164Digits": "201006706626",
+      "whatsappUrl": "https://wa.me/201006706626",
+      "prefilledHeroQuoteUrl": "https://wa.me/201006706626?text=مرحباً، أود الاستفسار عن منتجات مراسي",
+      "telLinkPublished": false,
+      "locationsOnPage": [
+        "Hero Quote Button",
+        "Contact Form Submit Destination",
+        "Contact Info Card",
+        "Direct WhatsApp Card",
+        "Footer Contact List",
+        "Floating WhatsApp Widget"
+      ],
+      "sourceUrl": "https://marassibrickegypt.com/#contact",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "secondary",
+      "displayNumber": "+20 112 200 0839",
+      "e164Digits": "201122000839",
+      "whatsappUrl": "https://wa.me/201122000839",
+      "telLinkPublished": false,
+      "locationsOnPage": [
+        "Contact Info Card",
+        "Footer Contact List"
+      ],
+      "sourceUrl": "https://marassibrickegypt.com/#contact",
+      "verificationStatus": "verified"
+    }
+  ],
+  "emailAddresses": [
+    {
+      "address": "Inf@marassibrick.com",
+      "mailtoHref": "mailto:Inf@marassibrick.com",
+      "locationsOnPage": [
+        "Contact Info Card",
+        "Footer Contact List"
+      ],
+      "sourceUrl": "https://marassibrickegypt.com/#contact",
+      "verificationStatus": "requires_manual_confirmation",
+      "conflictNote": "Uses unusual prefix 'Inf@marassibrick.com' (domain marassibrick.com, not marassibrickegypt.com; 'Inf@' instead of 'info@') while Google/Firebase workspace account metadata references marassibrickegypt@gmail.com."
+    }
+  ],
+  "physicalLocation": {
+    "ar": "المنطقة الصناعية، مدينة الصف",
+    "en": "Industrial Area, El Saff City",
+    "mapLinkHref": "#",
+    "sourceUrl": "https://marassibrickegypt.com/#contact",
+    "verificationStatus": "verified_incomplete",
+    "missingDetails": [
+      "Plot/factory street number",
+      "Governorate explicitly appended (El Saff is in Giza Governorate, unstated on site)",
+      "Google Maps embed / GPS coordinates",
+      "Office/factory working hours"
+    ]
+  },
+  "socialMedia": [
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61583890972279",
+      "locationsOnPage": ["Footer", "Floating Action Bar"],
+      "sourceUrl": "https://marassibrickegypt.com/",
+      "verificationStatus": "verified"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/marassibrick/",
+      "locationsOnPage": ["Footer", "Floating Action Bar"],
+      "sourceUrl": "https://marassibrickegypt.com/",
+      "verificationStatus": "verified"
+    },
+    {
+      "platform": "LinkedIn / YouTube / TikTok / X",
+      "url": null,
+      "verificationStatus": "missing"
+    }
+  ],
+  "contactFormBehavior": {
+    "submitsToBackendApi": false,
+    "submissionMechanism": "Client-side form builds a WhatsApp pre-filled message and opens https://wa.me/201006706626?text=... in a new tab.",
+    "fields": [
+      { "name": "name", "type": "text", "required": true, "labelAr": "الاسم الكامل", "labelEn": "Full Name" },
+      { "name": "phone", "type": "tel", "required": true, "labelAr": "رقم الجوال", "labelEn": "Phone Number" },
+      { "name": "email", "type": "email", "required": false, "placeholder": "email@example.com", "labelAr": "البريد الإلكتروني", "labelEn": "Email" },
+      { "name": "message", "type": "textarea", "required": true, "labelAr": "رسالتك", "labelEn": "Your Message" }
+    ],
+    "submitButton": { "ar": "إرسال عبر واتساب", "en": "Send via WhatsApp" },
+    "sourceUrl": "https://marassibrickegypt.com/#contact",
+    "verificationStatus": "verified"
+  }
+}

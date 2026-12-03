@@ -1,0 +1,169 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isEmailVerified() && request.auth.uid == userId;
+    }
+
+    // Strict schema validator matching firebase-blueprint.json DriveActivityLog
+    function isValidDriveActivity(data, expectedOwnerUid) {
+      return data.keys().hasAll(['ownerUid', 'action', 'fileName', 'driveFileId', 'createdAt'])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'action',
+          'fileName',
+          'driveFileId',
+          'mimeType',
+          'details',
+          'createdAt'
+        ])
+        && data.ownerUid is string
+        && data.ownerUid.size() >= 1
+        && data.ownerUid.size() <= 128
+        && data.ownerUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerUid == expectedOwnerUid
+        && data.action is string
+        && data.action in [
+          'import_image',
+          'upload_asset',
+          'export_quotes',
+          'create_folder',
+          'rename_file',
+          'delete_file',
+          'create_spreadsheet',
+          'export_sheets',
+          'import_sheets',
+          'update_sheet'
+        ]
+        && data.fileName is string
+        && data.fileName.size() >= 1
+        && data.fileName.size() <= 260
+        && data.driveFileId is string
+        && data.driveFileId.size() >= 1
+        && data.driveFileId.size() <= 200
+        && (!('mimeType' in data) || (data.mimeType is string && data.mimeType.size() <= 160))
+        && (!('details' in data) || (data.details is string && data.details.size() <= 500))
+        && data.createdAt == request.time;
+    }
+
+    // Strict schema validator matching firebase-blueprint.json SheetConnection
+    function isValidSheetConnection(data, expectedOwnerUid) {
+      return data.keys().hasAll(['ownerUid', 'spreadsheetId', 'title', 'syncTarget', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'spreadsheetId',
+          'title',
+          'spreadsheetUrl',
+          'defaultTab',
+          'syncTarget',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerUid is string
+        && data.ownerUid.size() >= 1
+        && data.ownerUid.size() <= 128
+        && data.ownerUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerUid == expectedOwnerUid
+        && data.spreadsheetId is string
+        && data.spreadsheetId.size() >= 1
+        && data.spreadsheetId.size() <= 200
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && (!('spreadsheetUrl' in data) || (data.spreadsheetUrl is string && data.spreadsheetUrl.size() <= 500))
+        && (!('defaultTab' in data) || (data.defaultTab is string && data.defaultTab.size() <= 120))
+        && data.syncTarget is string
+        && data.syncTarget in ['quotes', 'products', 'customers', 'general']
+        && data.updatedAt == request.time;
+    }
+
+    // Per-user Google Drive & Google Sheets synchronization log (immutable append-only log; owner may delete own log entry)
+    match /users/{userId}/driveActivity/{activityId} {
+      allow get: if isValidId(userId)
+        && isValidId(activityId)
+        && isVerifiedOwner(userId)
+        && (resource == null || existing().ownerUid == request.auth.uid);
+
+      allow list: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isValidId(userId)
+        && isValidId(activityId)
+        && isVerifiedOwner(userId)
+        && isValidDriveActivity(incoming(), userId);
+
+      allow update: if false;
+
+      allow delete: if isValidId(userId)
+        && isValidId(activityId)
+        && isVerifiedOwner(userId)
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    // Per-user saved Google Sheets connections
+    match /users/{userId}/sheetConnections/{connectionId} {
+      allow get: if isValidId(userId)
+        && isValidId(connectionId)
+        && isVerifiedOwner(userId)
+        && (resource == null || existing().ownerUid == request.auth.uid);
+
+      allow list: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isValidId(userId)
+        && isValidId(connectionId)
+        && isVerifiedOwner(userId)
+        && isValidSheetConnection(incoming(), userId)
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidId(connectionId)
+        && isVerifiedOwner(userId)
+        && existing().ownerUid == request.auth.uid
+        && isValidSheetConnection(incoming(), userId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().spreadsheetId == existing().spreadsheetId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'spreadsheetUrl',
+          'defaultTab',
+          'syncTarget',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId)
+        && isValidId(connectionId)
+        && isVerifiedOwner(userId)
+        && existing().ownerUid == request.auth.uid;
+    }
+  }
+}

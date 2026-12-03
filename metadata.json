@@ -1,0 +1,6 @@
+{
+  "name": "Marassi Brick",
+  "description": "Marassi Brick — High-precision cement bricks, hollow concrete blocks, interlock pavers, and precast curbstones in Egypt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

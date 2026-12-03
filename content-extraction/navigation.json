@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDomain": "https://marassibrickegypt.com/",
+  "extractedAt": "2026-11-16",
+  "routingModel": {
+    "type": "Single Page Application (React Router)",
+    "definedRoutes": ["/", "* (404 fallback)"],
+    "dedicatedSubPages": false,
+    "downloadableResources": [],
+    "sourceUrl": "https://marassibrickegypt.com/",
+    "verificationStatus": "verified"
+  },
+  "headerNavigation": [
+    { "order": 1, "target": "#hero", "ar": "الرئيسية", "en": "Home" },
+    { "order": 2, "target": "#about", "ar": "من نحن", "en": "About" },
+    { "order": 3, "target": "products", "href": "#products", "ar": "منتجاتنا", "en": "Products" },
+    { "order": 4, "target": "#why-marassi", "ar": "لماذا مراسي", "en": "Why Marassi" },
+    { "order": 5, "target": "#logistics", "ar": "التوصيل", "en": "Logistics" },
+    { "order": 6, "target": "#applications", "ar": "مجالات التطبيق", "en": "Applications" },
+    { "order": 7, "target": "#contact", "ar": "تواصل معنا", "en": "Contact Us" }
+  ],
+  "headerUtilityActions": [
+    { "type": "language_toggle", "labelWhenAr": "EN (mobile drawer: English)", "labelWhenEn": "عربي" },
+    { "type": "primary_cta_button", "target": "#contact", "ar": "تواصل معنا", "en": "Contact Us" }
+  ],
+  "footerQuickLinks": [
+    { "order": 1, "target": "#hero", "ar": "الرئيسية", "en": "Home" },
+    { "order": 2, "target": "#about", "ar": "من نحن", "en": "About" },
+    { "order": 3, "target": "#products", "ar": "منتجاتنا", "en": "Products" },
+    { "order": 4, "target": "#why-marassi", "ar": "لماذا مراسي", "en": "Why Marassi" },
+    { "order": 5, "target": "#logistics", "ar": "التوصيل", "en": "Logistics" },
+    { "order": 6, "target": "#contact", "ar": "تواصل معنا", "en": "Contact Us" }
+  ],
+  "navigationDiscrepancy": {
+    "issue": "Footer quick links include 6 links and omit '#applications' ('مجالات التطبيق' / 'Applications'), whereas header navigation includes 7 links.",
+    "verificationStatus": "conflicting"
+  },
+  "legalAndPolicyLinks": {
+    "privacyPolicy": { "value": null, "verificationStatus": "missing" },
+    "termsOfService": { "value": null, "verificationStatus": "missing" }
+  }
+}

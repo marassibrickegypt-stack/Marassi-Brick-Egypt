@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg-canvas: #121212;
+  --bg-surface: #181818;
+  --bg-elevated: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --crimson: #e02e3d;
+  --crimson-hover: #f03a49;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f6f7f9;
+  --bg-elevated: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --crimson: #e02e3d;
+  --crimson-hover: #c82231;
+  --border-hairline: rgba(15, 23, 42, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+[dir="ltr"] body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+[dir="ltr"] h1,
+[dir="ltr"] h2,
+[dir="ltr"] h3,
+[dir="ltr"] .font-display {
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+[dir="rtl"] body {
+  font-family: "Tajawal", system-ui, sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .font-display {
+  font-family: "Cairo", system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle matte industrial grain background (Dark & Light aware) */
+.industrial-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 65% 45%, rgba(255, 255, 255, 0.035) 0%, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(224, 46, 61, 0.04) 0%, transparent 45%);
+}
+
+html[data-theme="light"] .industrial-backdrop {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 65% 45%, rgba(15, 23, 42, 0.025) 0%, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(224, 46, 61, 0.045) 0%, transparent 45%);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b2b;
+  border-radius: 3px;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e02e3d;
+}
+
+/* Subtle GPU-composited content reveal (zero layout shift) */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Smooth single-track client logos marquee & sequential zoom wave */
+@keyframes marassi-logos-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marassi-logo-wave {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+.client-logos-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marassi-logos-scroll var(--marquee-duration, 58s) linear infinite;
+}
+
+.client-logos-viewport:hover .client-logos-track,
+.client-logos-viewport:focus-within .client-logos-track {
+  animation-play-state: paused;
+}
+
+.client-logo-wave {
+  will-change: transform, opacity;
+  animation: marassi-logo-wave 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.client-logos-viewport:hover .client-logo-wave,
+.client-logos-viewport:focus-within .client-logo-wave {
+  animation-play-state: paused;
+}
+
+/* Defer offscreen style, layout & paint work for below-the-fold sections */
+main > section:not(#hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .client-logos-track,
+  .client-logo-wave {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
