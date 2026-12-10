@@ -368,7 +368,47 @@ async function resolveFirebaseProjectId(): Promise<string> {
   return cachedFirebaseProjectId;
 }
 
+// ===== Public site URL: single source of truth =====
+// Set SITE_URL to the real domain once it exists (one value). Until then the site is
+// served from a temporary host and must stay out of search results.
+const CONFIGURED_SITE_URL = (process.env.SITE_URL || process.env.APP_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+if (CONFIGURED_SITE_URL && !process.env.APP_URL) {
+  // Keep every existing APP_URL consumer (SSR canonical, robots, sitemap) on the same value.
+  process.env.APP_URL = CONFIGURED_SITE_URL;
+}
+
+function resolveSiteBaseUrl(req: express.Request): string {
+  if (/^https?:\/\//i.test(CONFIGURED_SITE_URL)) return CONFIGURED_SITE_URL;
+  const forwardedHost = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim();
+  const host = forwardedHost || req.get('host') || '';
+  if (!host) return '';
+  const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const proto = isLocal ? forwardedProto || req.protocol || 'http' : 'https';
+  return `${proto}://${host}`;
+}
+
+function isConfiguredCanonicalHost(req: express.Request): boolean {
+  if (!/^https?:\/\//i.test(CONFIGURED_SITE_URL)) return false;
+  try {
+    return new URL(resolveSiteBaseUrl(req)).host === new URL(CONFIGURED_SITE_URL).host;
+  } catch {
+    return false;
+  }
+}
+
 const app = express();
+app.set('trust proxy', true);
+// No real domain configured yet: every host we serve from is a temporary copy, so keep
+// it out of Google until SITE_URL points at the real domain.
+app.use((req, res, next) => {
+  if (!isConfiguredCanonicalHost(req)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
 app.use((_req, res, next) => {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   next();
@@ -514,15 +554,17 @@ app.get('/tracker.js', (_req, res) => {
 
 // Dynamic /robots.txt from PostgreSQL
 app.get('/robots.txt', async (req, res) => {
-  const baseUrl = (
-    process.env.APP_URL || `${req.protocol}://${req.get('host') || 'marassibrickegypt.com'}`
-  ).replace(/\/+$/, '');
+  const baseUrl = resolveSiteBaseUrl(req);
   const safeDefault = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ${baseUrl}/sitemap.xml`;
   try {
     const workspace = await getRobotsWorkspace(baseUrl);
-    const raw = (workspace.liveContent || '')
-      .trim()
-      .replace(/^Sitemap:\s*\/sitemap\.xml\s*$/gim, `Sitemap: ${baseUrl}/sitemap.xml`);
+    const stored = (workspace.liveContent || '').trim();
+    // Always advertise the sitemap of the site's own base URL, whatever the stored copy says.
+    const raw = stored
+      ? /^Sitemap:/im.test(stored)
+        ? stored.replace(/^Sitemap:.*$/gim, `Sitemap: ${baseUrl}/sitemap.xml`)
+        : `${stored}\nSitemap: ${baseUrl}/sitemap.xml`
+      : '';
     const validation = validateRobotsTxtConfig(raw, baseUrl);
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.send(raw && !validation.blocksRoot ? raw : safeDefault);
@@ -534,9 +576,7 @@ app.get('/robots.txt', async (req, res) => {
 
 // Dynamic Verified /sitemap.xml from PostgreSQL (real timestamps, excludes noindex/drafts/unpublished/redirects)
 app.get('/sitemap.xml', async (req, res) => {
-  const baseUrl = (
-    process.env.APP_URL || `${req.protocol}://${req.get('host') || 'marassibrickegypt.com'}`
-  ).replace(/\/+$/, '');
+  const baseUrl = resolveSiteBaseUrl(req);
   try {
     const dataset = await getSitemapDataset();
     const { xml } = buildVerifiedSitemapXml({
