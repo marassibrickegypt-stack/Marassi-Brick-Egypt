@@ -60,8 +60,10 @@ export function CalculatorSection({
       : 'Select a Marassi Brick specification and enter your wall or paving area to compute exact units, pallets, and tonnage.'
     : rawSubtitle;
 
+  const isLinearUnit = product.priceUnit === 'per_piece' || product.category === 'curbstone';
+
   const rawArea =
-    mode === 'area'
+    mode === 'area' || isLinearUnit
       ? Math.max(0, Number(areaInput) || 0)
       : Math.max(0, (Number(wallLength) || 0) * (Number(wallHeight) || 0));
 
@@ -187,43 +189,45 @@ export function CalculatorSection({
                 </select>
               </div>
 
-              <div
-                className={`grid grid-cols-2 gap-2 p-1 border ${
-                  isLight
-                    ? 'bg-white border-slate-200'
-                    : 'bg-[#181818] border-white/10'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setMode('area')}
-                  className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
-                    mode === 'area'
-                      ? 'bg-[#E02E3D] text-white'
-                      : isLight
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-white/60 hover:text-white'
+              {!isLinearUnit && (
+                <div
+                  className={`grid grid-cols-2 gap-2 p-1 border ${
+                    isLight
+                      ? 'bg-white border-slate-200'
+                      : 'bg-[#181818] border-white/10'
                   }`}
                 >
-                  {copy.calcModeArea}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode('wall')}
-                  className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
-                    mode === 'wall'
-                      ? 'bg-[#E02E3D] text-white'
-                      : isLight
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-white/60 hover:text-white'
-                  }`}
-                >
-                  {copy.calcModeWall}
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setMode('area')}
+                    className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
+                      mode === 'area'
+                        ? 'bg-[#E02E3D] text-white'
+                        : isLight
+                          ? 'text-slate-600 hover:text-slate-900'
+                          : 'text-white/60 hover:text-white'
+                    }`}
+                  >
+                    {copy.calcModeArea}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode('wall')}
+                    className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
+                      mode === 'wall'
+                        ? 'bg-[#E02E3D] text-white'
+                        : isLight
+                          ? 'text-slate-600 hover:text-slate-900'
+                          : 'text-white/60 hover:text-white'
+                    }`}
+                  >
+                    {copy.calcModeWall}
+                  </button>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {mode === 'area' ? (
+                {mode === 'area' || isLinearUnit ? (
                   <div className="space-y-2">
                     <label
                       htmlFor="calc-area"
@@ -231,7 +235,11 @@ export function CalculatorSection({
                         isLight ? 'text-slate-700' : 'text-white/70'
                       }`}
                     >
-                      {copy.calcAreaLabel}
+                      {isLinearUnit
+                        ? language === 'ar'
+                          ? 'إجمالي الطول المطلوب (م.ط)'
+                          : 'Border Length (Linear m)'
+                        : copy.calcAreaLabel}
                     </label>
                     <input
                       id="calc-area"
@@ -453,8 +461,11 @@ export function CalculatorSection({
               />
               <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3">
                 <div>
-                  <div className="text-[11px] font-mono-num text-white/75">
-                    {product.dimensionsCm} · {product.strengthMpa} MPa
+                  <div className="text-[11px] font-mono-num text-white/75" dir="ltr">
+                    {product.dimensionsCm}
+                    {product.strengthMpa > 0
+                      ? ` · ${product.strengthMpa} MPa`
+                      : ` · ${product.weightKg} kg`}
                   </div>
                   <div className="text-sm sm:text-base font-semibold text-white">
                     {product.name[language]}

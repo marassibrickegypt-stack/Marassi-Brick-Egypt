@@ -8,6 +8,7 @@ import type {
   seoRobotsVersions,
   seoSettings,
 } from './schema.ts';
+import { LEGACY_PRODUCT_SLUGS } from '../data/officialCatalog2026.ts';
 import {
   getBaselineAdminProducts,
   getBaselineDeliveryRates,
@@ -118,6 +119,16 @@ export function readOfflineProducts(): ProductRow[] {
         list = parsed
           .filter((item): item is Partial<ProductRow> => Boolean(item && typeof item === 'object'))
           .map((item, idx) => normalizeProductRow(item, idx + 1));
+
+        // Automatically upgrade untouched legacy 10-product seed cache to 2026 16-product catalog
+        if (
+          list.length > 0 &&
+          list.length <= 10 &&
+          list.every((item) => LEGACY_PRODUCT_SLUGS.has(item.slug))
+        ) {
+          list = getBaselineAdminProducts();
+          shouldPersist = true;
+        }
       } else {
         shouldPersist = true;
       }

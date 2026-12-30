@@ -14,6 +14,7 @@ import { HeroSection } from './components/sections/HeroSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { QualitySection } from './components/sections/QualitySection';
 import { SECTIONS } from './data/marassiData';
+import { OFFICIAL_CATALOG_PRODUCTS, resolveProductSlug } from './data/officialCatalog2026';
 import { applyClientSeoTags } from './lib/clientSeo';
 import {
   parseBreadcrumbs,
@@ -57,7 +58,7 @@ const SeoShowcasePage = lazy(() =>
 function parseProductSlugFromPath(pathname: string): string | null {
   if (!pathname.startsWith('/products/')) return null;
   const slug = pathname.slice('/products/'.length).replace(/\/+$/, '');
-  return slug ? decodeURIComponent(slug) : null;
+  return slug ? resolveProductSlug(decodeURIComponent(slug)) : null;
 }
 
 function parseProjectSlugFromPath(pathname: string): string | null {
@@ -104,7 +105,9 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [siteData, setSiteData] = useState<PublicSiteDataPayload | null>(null);
-  const [selectedProductId, setSelectedProductId] = useState<string>('solid-standard');
+  const [selectedProductId, setSelectedProductId] = useState<string>(
+    OFFICIAL_CATALOG_PRODUCTS[0]?.slug || 'solid-brick-12'
+  );
   const [quoteDraft, setQuoteDraft] = useState<QuoteDraft | null>(null);
 
   const slideEnterTimeRef = useRef<number>(Date.now());
