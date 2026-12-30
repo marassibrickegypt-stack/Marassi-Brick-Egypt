@@ -16,18 +16,9 @@ import type {
   QualityStandard,
 } from '../types/marassi';
 
-import {
-  OFFICIAL_CATALOG_PRODUCTS,
-  parseTechnicalSpecs,
-} from '../data/officialCatalog2026';
-
-const OFFICIAL_CATALOG_BY_SLUG = new Map(
-  OFFICIAL_CATALOG_PRODUCTS.map((item) => [item.slug, item])
-);
-
 function mapCategory(rawCategory: string): ProductCategory {
   const lower = rawCategory.toLowerCase();
-  if (lower.includes('hollow') || lower.includes('block')) return 'block';
+  if (lower.includes('hollow')) return 'block';
   if (lower.includes('interlock')) return 'interlock';
   if (lower.includes('curb')) return 'curbstone';
   return 'brick';
@@ -38,33 +29,24 @@ export function mapDbProductToProductItem(p: DbProduct): ProductItem {
     p.unitType === 'per_sqm' || p.unitType === 'per_piece'
       ? p.unitType
       : 'per_1000';
-  const catalogMatch = OFFICIAL_CATALOG_BY_SLUG.get(p.slug);
-  const parsedSpecs = parseTechnicalSpecs(p.technicalSpecs);
-  const catalogNumPair = parsedSpecs.pairs.find((item) => item.key === 'catalog no');
 
   return {
     id: p.slug,
     dbId: p.id,
     category: mapCategory(p.category),
     rawCategory: p.category,
-    catalogNumber: catalogNumPair?.value || catalogMatch?.catalogNumber,
     name: { ar: p.nameAr || p.name, en: p.name },
-    shortName: {
-      ar: catalogMatch?.shortNameAr || p.nameAr || p.name,
-      en: catalogMatch?.shortName || p.name,
-    },
-    dimensionsCm: catalogMatch?.dimensionsCm || p.dimensionsMm.replace(/\s*mm$/i, ' mm'),
+    shortName: { ar: p.nameAr || p.name, en: p.name },
+    dimensionsCm: p.dimensionsMm.replace(/\s*mm$/i, ' mm'),
     priceLabel: { ar: '', en: '' },
     unitPriceEgp: 0,
     pricePerThousand: 0,
     priceUnit: unitType,
     unitsPerSqm: p.piecesPerSqm,
-    unitsPerPallet:
-      catalogMatch?.unitsPerPallet ??
-      (unitType === 'per_piece' ? 32 : p.piecesPerSqm < 20 ? 120 : 1000),
+    unitsPerPallet: unitType === 'per_piece' ? 32 : p.piecesPerSqm < 20 ? 120 : 1000,
     weightKg: p.weightKg,
     strengthMpa: p.compressiveStrengthMpa,
-    image: p.imageUrl || '/images/catalog/solid-brick-12.jpg',
+    image: p.imageUrl || '/images/solid-cement-bricks.jpg',
     description: { ar: p.descriptionAr || p.description, en: p.description },
     applications: { ar: p.applicationsAr || p.applications, en: p.applications },
     technicalSpecs: p.technicalSpecs,

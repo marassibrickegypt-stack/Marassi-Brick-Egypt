@@ -36,7 +36,6 @@ export interface ProductItem {
   dbId?: number;
   category: ProductCategory;
   rawCategory?: string;
-  catalogNumber?: string;
   name: LocalizedText;
   shortName: LocalizedText;
   dimensionsCm: string;

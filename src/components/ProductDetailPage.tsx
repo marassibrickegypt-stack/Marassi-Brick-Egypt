@@ -2,21 +2,13 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
   Calculator,
   CheckCircle2,
-  FileText,
   Layers,
   Phone,
   RotateCcw,
-  ShieldCheck,
 } from 'lucide-react';
 import { UI_COPY } from '../data/marassiData';
-import {
-  OFFICIAL_CATALOG_2026_PDF_URL,
-  OFFICIAL_CATALOG_APPROVALS,
-  parseTechnicalSpecs,
-} from '../data/officialCatalog2026';
 import { applyClientSeoTags } from '../lib/clientSeo';
 import {
   parseBreadcrumbs,
@@ -54,9 +46,9 @@ interface ProductDetailPageProps {
 
 const CATEGORY_LABELS: Record<ProductCategory, { ar: string; en: string }> = {
   brick: { ar: 'الطوب الأسمنتي المصمت', en: 'Solid Cement Bricks' },
-  block: { ar: 'البلوك الأسمنتي (مصمت ومفرغ)', en: 'Concrete Blocks (Solid & Hollow)' },
+  block: { ar: 'البلوك الأسمنتي المفرغ والعازل', en: 'Hollow & Thermal Blocks' },
   interlock: { ar: 'بلاط الإنترلوك', en: 'Interlock Pavers' },
-  curbstone: { ar: 'بردورات الرصيف والطرق', en: 'Concrete Curbstones' },
+  curbstone: { ar: 'بلدورات الطرق والحدائق', en: 'Concrete Curbstones' },
 };
 
 export function ProductDetailPage({
@@ -77,19 +69,14 @@ export function ProductDetailPage({
   const copy = UI_COPY[language];
   const isLight = theme === 'light';
 
-  const product = products.find((p) => p.id === productSlug) ?? products[0];
-  const isLinearUnit = product?.priceUnit === 'per_piece' || product?.category === 'curbstone';
+  const product =
+    products.find((p) => p.id === productSlug) ?? products[0];
 
   const [mode, setMode] = useState<'area' | 'wall'>('area');
-  const [areaInput, setAreaInput] = useState(isLinearUnit ? '100' : '250');
+  const [areaInput, setAreaInput] = useState('250');
   const [wallLength, setWallLength] = useState('25');
   const [wallHeight, setWallHeight] = useState('3');
   const [wastagePercent, setWastagePercent] = useState(5);
-
-  useEffect(() => {
-    setMode('area');
-    setAreaInput(isLinearUnit ? '100' : '250');
-  }, [productSlug, isLinearUnit]);
 
   useEffect(() => {
     if (!product) return;
@@ -220,7 +207,7 @@ export function ProductDetailPage({
   ).filter((cat) => products.some((p) => p.category === cat));
 
   const rawArea =
-    mode === 'area' || isLinearUnit
+    mode === 'area'
       ? Math.max(0, Number(areaInput) || 0)
       : Math.max(0, (Number(wallLength) || 0) * (Number(wallHeight) || 0));
   const multiplier = 1 + wastagePercent / 100;
@@ -232,75 +219,55 @@ export function ProductDetailPage({
   const BackArrow = language === 'ar' ? ArrowRight : ArrowLeft;
   const ForwardArrow = language === 'ar' ? ArrowLeft : ArrowRight;
 
-  const { pairs: parsedPairs, notes: extraNotes } = parseTechnicalSpecs(product.technicalSpecs);
+  const extraTechLines = (product.technicalSpecs || '')
+    .split(/\r?\n|\|/)
+    .map((line) => line.trim())
+    .filter(Boolean);
 
-  const strengthPair = parsedPairs.find((p) => p.key === 'strength');
-  const weightPair =
-    parsedPairs.find((p) => p.key === 'weight') ||
-    parsedPairs.find((p) => p.key === 'area weight');
-  const standardPair = parsedPairs.find((p) => p.key === 'standard');
-
-  const strengthHighlightValue =
-    strengthPair?.value ||
-    (product.strengthMpa > 0
-      ? `${product.strengthMpa} MPa`
-      : standardPair?.value || '—');
-
-  const weightHighlightValue = weightPair?.value || `${product.weightKg} kg`;
-
-  const coverageHighlightLabel = isLinearUnit
-    ? language === 'ar'
-      ? 'عدد الوحدات / م.ط'
-      : 'Units / Linear m'
-    : copy.catalogUnitsSqm;
-
-  // Build full specification table merging structured PDF specs + verified defaults
-  const specRows: Array<{ label: string; value: string; ltr: boolean }> =
-    parsedPairs.length > 0
-      ? [
-          ...parsedPairs.map((pair) => ({
-            label: language === 'ar' ? pair.labelAr : pair.labelEn,
-            value: pair.value,
-            ltr: pair.ltr,
-          })),
-          {
-            label: copy.catalogPalletSize,
-            value: product.unitsPerPallet.toLocaleString(),
-            ltr: true,
-          },
-          {
-            label: language === 'ar' ? 'خط الإنتاج' : 'Product Line',
-            value: CATEGORY_LABELS[product.category][language],
-            ltr: false,
-          },
-          {
-            label: language === 'ar' ? 'حالة التوريد' : 'Availability',
-            value:
-              product.stockStatus ||
-              (language === 'ar' ? 'متاح للتوريد المباشر' : 'In Stock — Direct Dispatch'),
-            ltr: false,
-          },
-        ]
-      : [
-          { label: copy.catalogDimensions, value: product.dimensionsCm, ltr: true },
-          { label: copy.catalogStrength, value: strengthHighlightValue, ltr: true },
-          {
-            label: language === 'ar' ? 'وزن الوحدة التقريبي' : 'Unit Weight',
-            value: `${product.weightKg} kg`,
-            ltr: true,
-          },
-          { label: coverageHighlightLabel, value: `${product.unitsPerSqm}`, ltr: true },
-          {
-            label: copy.catalogPalletSize,
-            value: product.unitsPerPallet.toLocaleString(),
-            ltr: true,
-          },
-          {
-            label: language === 'ar' ? 'خط الإنتاج' : 'Product Line',
-            value: CATEGORY_LABELS[product.category][language],
-            ltr: false,
-          },
-        ];
+  const specRows = [
+    {
+      label: copy.catalogDimensions,
+      value: product.dimensionsCm,
+      ltr: true,
+    },
+    {
+      label: copy.catalogStrength,
+      value: `${product.strengthMpa} MPa`,
+      ltr: true,
+    },
+    {
+      label: language === 'ar' ? 'وزن الوحدة التقريبي' : 'Unit Weight',
+      value: `${product.weightKg} kg`,
+      ltr: true,
+    },
+    {
+      label: copy.catalogUnitsSqm,
+      value: `${product.unitsPerSqm}`,
+      ltr: true,
+    },
+    {
+      label: copy.catalogPalletSize,
+      value: product.unitsPerPallet.toLocaleString(),
+      ltr: true,
+    },
+    {
+      label: language === 'ar' ? 'خط الإنتاج' : 'Product Line',
+      value: CATEGORY_LABELS[product.category][language],
+      ltr: false,
+    },
+    {
+      label: language === 'ar' ? 'الاستخدامات المعتمدة' : 'Applications',
+      value: product.applications[language],
+      ltr: false,
+    },
+    {
+      label: language === 'ar' ? 'حالة التوريد' : 'Availability',
+      value:
+        product.stockStatus ||
+        (language === 'ar' ? 'متاح للتوريد المباشر' : 'In Stock — Direct Dispatch'),
+      ltr: false,
+    },
+  ];
 
   const handleAttachProductQuote = () => {
     if (rawArea <= 0) return;
@@ -337,7 +304,7 @@ export function ProductDetailPage({
         onOpenMobileMenu={() => onBackHome('catalog')}
       />
 
-      <main className="pt-28 pb-24 px-5 sm:px-8 lg:px-12 max-w-[1440px] mx-auto space-y-14">
+      <main className="pt-28 pb-24 px-5 sm:px-8 lg:px-12 max-w-[1440px] mx-auto space-y-16">
         {/* Top Navigation & Category Switcher */}
         <div
           className={`flex flex-wrap items-center justify-between gap-4 pb-6 border-b ${
@@ -356,7 +323,7 @@ export function ProductDetailPage({
             >
               <BackArrow className="w-4 h-4" aria-hidden="true" />
               <span>
-                {language === 'ar' ? 'العودة لجميع المنتجات' : 'Back to Catalog'}
+                {language === 'ar' ? 'العودة لخطوط المنتجات' : 'Back to Products'}
               </span>
             </button>
             <span className={isLight ? 'text-slate-300' : 'text-white/25'}>/</span>
@@ -365,7 +332,7 @@ export function ProductDetailPage({
             </span>
             <span className={isLight ? 'text-slate-300' : 'text-white/25'}>/</span>
             <span className="font-semibold text-[#E02E3D]">
-              {product.shortName[language]}
+              {product.name[language]}
             </span>
           </div>
 
@@ -394,7 +361,7 @@ export function ProductDetailPage({
           </div>
         </div>
 
-        {/* Grade / Dimension Switcher within Same Category */}
+        {/* Variant Switcher within the Same Category */}
         {categoryProducts.length > 1 && (
           <div className="space-y-2.5">
             <div
@@ -405,8 +372,8 @@ export function ProductDetailPage({
               <Layers className="w-3.5 h-3.5 text-[#E02E3D]" aria-hidden="true" />
               <span>
                 {language === 'ar'
-                  ? `المقاسات المتوفرة في ${CATEGORY_LABELS[product.category].ar} (${categoryProducts.length})`
-                  : `Available Grades in ${CATEGORY_LABELS[product.category].en} (${categoryProducts.length})`}
+                  ? 'المقاسات والأنواع المتوفرة في هذا القسم'
+                  : 'Available Sizes & Grades in this Category'}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -433,10 +400,10 @@ export function ProductDetailPage({
                           ? 'text-[#E02E3D]'
                           : isLight
                             ? 'text-slate-400'
-                            : 'text-white/45'
+                            : 'text-white/40'
                       }`}
                     >
-                      ({variant.dimensionsCm})
+                      ({variant.strengthMpa} MPa)
                     </span>
                   </button>
                 );
@@ -449,15 +416,17 @@ export function ProductDetailPage({
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
             <div
-              className={`aspect-[4/3] overflow-hidden border bg-[#111111] ${
-                isLight ? 'border-slate-200' : 'border-white/10'
+              className={`aspect-[4/3] overflow-hidden border ${
+                isLight
+                  ? 'bg-slate-100 border-slate-200'
+                  : 'bg-[#161616] border-white/10'
               }`}
             >
               <ResponsiveImage
                 src={product.image}
                 alt={routeSeo?.imageAltText?.trim() || product.name[language]}
-                width={720}
-                height={540}
+                width={880}
+                height={660}
                 sizes="(max-width: 1023px) 100vw, 50vw"
                 priority="eager"
                 fetchPriority="high"
@@ -471,17 +440,11 @@ export function ProductDetailPage({
               <div className="flex items-center gap-3">
                 <span className="w-[2px] h-5 bg-[#E02E3D]" aria-hidden="true" />
                 <span
-                  className={`text-xs font-medium flex items-center gap-2 ${
+                  className={`text-xs font-medium ${
                     isLight ? 'text-slate-500' : 'text-white/60'
                   }`}
                 >
-                  {product.catalogNumber && (
-                    <span dir="ltr" className="font-mono-num font-semibold text-[#E02E3D]">
-                      {product.catalogNumber}
-                    </span>
-                  )}
-                  {product.catalogNumber && <span aria-hidden="true">·</span>}
-                  <span>{CATEGORY_LABELS[product.category][language]}</span>
+                  {CATEGORY_LABELS[product.category][language]}
                   {product.stockStatus ? ` · ${product.stockStatus}` : ''}
                 </span>
               </div>
@@ -495,6 +458,14 @@ export function ProductDetailPage({
                   ? routeSeo.h1Heading.trim()
                   : product.name[language]}
               </h1>
+
+              <p
+                className={`text-sm sm:text-base leading-relaxed max-w-xl ${
+                  isLight ? 'text-slate-600' : 'text-white/70'
+                }`}
+              >
+                {product.description[language]}
+              </p>
             </div>
 
             {/* Key Engineering Highlights (Zero Prices) */}
@@ -526,17 +497,13 @@ export function ProductDetailPage({
                     isLight ? 'text-slate-500' : 'text-white/50'
                   }`}
                 >
-                  {strengthPair
-                    ? copy.catalogStrength
-                    : language === 'ar'
-                      ? 'المواصفة'
-                      : 'Standard'}
+                  {copy.catalogStrength}
                 </div>
                 <div
                   dir="ltr"
                   className="text-sm font-mono-num font-semibold text-[#E02E3D] mt-1"
                 >
-                  {strengthHighlightValue}
+                  {product.strengthMpa} MPa
                 </div>
               </div>
               <div>
@@ -545,7 +512,7 @@ export function ProductDetailPage({
                     isLight ? 'text-slate-500' : 'text-white/50'
                   }`}
                 >
-                  {coverageHighlightLabel}
+                  {copy.catalogUnitsSqm}
                 </div>
                 <div
                   className={`text-sm font-mono-num font-semibold mt-1 ${
@@ -561,65 +528,36 @@ export function ProductDetailPage({
                     isLight ? 'text-slate-500' : 'text-white/50'
                   }`}
                 >
-                  {language === 'ar' ? 'الوزن' : 'Weight'}
+                  {copy.catalogPalletSize}
                 </div>
                 <div
-                  dir="ltr"
                   className={`text-sm font-mono-num font-semibold mt-1 ${
                     isLight ? 'text-slate-900' : 'text-white'
                   }`}
                 >
-                  {weightHighlightValue}
+                  {product.unitsPerPallet.toLocaleString()}
                 </div>
               </div>
             </div>
 
-            {/* Catalog Dual Narrative: Usage + Structural Benefits */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
               <div
-                className={`p-4 border space-y-2 ${
-                  isLight
-                    ? 'bg-[#F8F9FA] border-slate-200'
-                    : 'bg-[#161616] border-white/10'
+                className={`text-xs font-medium ${
+                  isLight ? 'text-slate-500' : 'text-white/50'
                 }`}
               >
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#E02E3D]">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{language === 'ar' ? 'يُستخدم في إيه' : 'Recommended Usage'}</span>
-                </div>
-                <p
-                  className={`text-xs leading-relaxed ${
-                    isLight ? 'text-slate-700' : 'text-white/75'
-                  }`}
-                >
-                  {product.applications[language]}
-                </p>
+                {language === 'ar' ? 'مجالات الاستخدام' : 'Recommended Applications'}
               </div>
-
-              <div
-                className={`p-4 border space-y-2 ${
-                  isLight
-                    ? 'bg-[#F8F9FA] border-slate-200'
-                    : 'bg-[#161616] border-white/10'
-                }`}
-              >
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#E02E3D]">
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {language === 'ar' ? 'فايدته في البناء' : 'Structural Benefits'}
-                  </span>
-                </div>
-                <p
-                  className={`text-xs leading-relaxed ${
-                    isLight ? 'text-slate-700' : 'text-white/75'
-                  }`}
-                >
-                  {product.description[language]}
-                </p>
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium">
+                <CheckCircle2
+                  className="w-4 h-4 text-[#E02E3D] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{product.applications[language]}</span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
                 onClick={() => onBackHome('contacts')}
@@ -641,20 +579,6 @@ export function ProductDetailPage({
                 <Calculator className="w-4 h-4 text-[#E02E3D]" aria-hidden="true" />
                 <span>{copy.catalogCalculateBtn}</span>
               </button>
-
-              <a
-                href={OFFICIAL_CATALOG_2026_PDF_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-4 py-3 text-xs font-medium border transition-colors ${
-                  isLight
-                    ? 'border-slate-200 text-slate-600 hover:border-[#E02E3D] hover:text-[#E02E3D]'
-                    : 'border-white/15 text-white/70 hover:border-[#E02E3D] hover:text-[#E02E3D]'
-                }`}
-              >
-                <FileText className="w-4 h-4 text-[#E02E3D]" aria-hidden="true" />
-                <span>{language === 'ar' ? 'الكتالوج PDF' : 'Catalog PDF'}</span>
-              </a>
             </div>
           </div>
         </section>
@@ -703,7 +627,7 @@ export function ProductDetailPage({
               ))}
             </div>
 
-            {extraNotes.length > 0 && (
+            {extraTechLines.length > 0 && (
               <div
                 className={`p-5 border space-y-2 ${
                   isLight
@@ -725,7 +649,7 @@ export function ProductDetailPage({
                     isLight ? 'text-slate-600' : 'text-white/65'
                   }`}
                 >
-                  {extraNotes.map((line) => (
+                  {extraTechLines.map((line) => (
                     <li key={line}>• {line}</li>
                   ))}
                 </ul>
@@ -755,45 +679,43 @@ export function ProductDetailPage({
                   : 'bg-[#161616] border-white/10'
               }`}
             >
-              {!isLinearUnit && (
-                <div
-                  className={`grid grid-cols-2 gap-2 p-1 border ${
-                    isLight
-                      ? 'bg-white border-slate-200'
-                      : 'bg-[#121212] border-white/10'
+              <div
+                className={`grid grid-cols-2 gap-2 p-1 border ${
+                  isLight
+                    ? 'bg-white border-slate-200'
+                    : 'bg-[#121212] border-white/10'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setMode('area')}
+                  className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
+                    mode === 'area'
+                      ? 'bg-[#E02E3D] text-white'
+                      : isLight
+                        ? 'text-slate-600 hover:text-slate-900'
+                        : 'text-white/65 hover:text-white'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setMode('area')}
-                    className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
-                      mode === 'area'
-                        ? 'bg-[#E02E3D] text-white'
-                        : isLight
-                          ? 'text-slate-600 hover:text-slate-900'
-                          : 'text-white/65 hover:text-white'
-                    }`}
-                  >
-                    {copy.calcModeArea}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode('wall')}
-                    className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
-                      mode === 'wall'
-                        ? 'bg-[#E02E3D] text-white'
-                        : isLight
-                          ? 'text-slate-600 hover:text-slate-900'
-                          : 'text-white/65 hover:text-white'
-                    }`}
-                  >
-                    {copy.calcModeWall}
-                  </button>
-                </div>
-              )}
+                  {copy.calcModeArea}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('wall')}
+                  className={`py-2 px-3 text-xs font-medium transition-colors cursor-pointer ${
+                    mode === 'wall'
+                      ? 'bg-[#E02E3D] text-white'
+                      : isLight
+                        ? 'text-slate-600 hover:text-slate-900'
+                        : 'text-white/65 hover:text-white'
+                  }`}
+                >
+                  {copy.calcModeWall}
+                </button>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {mode === 'area' || isLinearUnit ? (
+                {mode === 'area' ? (
                   <div className="space-y-1.5">
                     <label
                       htmlFor="detail-calc-area"
@@ -801,11 +723,7 @@ export function ProductDetailPage({
                         isLight ? 'text-slate-700' : 'text-white/70'
                       }`}
                     >
-                      {isLinearUnit
-                        ? language === 'ar'
-                          ? 'إجمالي الطول المطلوب (م.ط)'
-                          : 'Total Border Length (Linear m)'
-                        : copy.calcAreaLabel}
+                      {copy.calcAreaLabel}
                     </label>
                     <input
                       id="detail-calc-area"
@@ -967,7 +885,7 @@ export function ProductDetailPage({
                   type="button"
                   onClick={() => {
                     setMode('area');
-                    setAreaInput(isLinearUnit ? '100' : '250');
+                    setAreaInput('250');
                     setWallLength('25');
                     setWallHeight('3');
                     setWastagePercent(5);
@@ -983,69 +901,6 @@ export function ProductDetailPage({
                 </button>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Official Catalog Approvals & Lab Testing Strip (PDF Page 18) */}
-        <section
-          className={`pt-10 border-t space-y-6 ${
-            isLight ? 'border-slate-200' : 'border-white/10'
-          }`}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="w-[2px] h-5 bg-[#E02E3D]" aria-hidden="true" />
-              <h2
-                className={`text-lg sm:text-xl font-bold ${
-                  isLight ? 'text-slate-900' : 'text-white'
-                }`}
-              >
-                {language === 'ar'
-                  ? 'الاعتمادات والاختبارات المعتمدة'
-                  : 'Certified Approvals & Lab Testing'}
-              </h2>
-            </div>
-            <span
-              className={`text-xs ${
-                isLight ? 'text-slate-500' : 'text-white/55'
-              }`}
-            >
-              {language === 'ar'
-                ? 'جميع منتجات مراسي تُصنّع حسب المواصفات القياسية المصرية والعالمية'
-                : 'Manufactured to Egyptian & international concrete standards'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {OFFICIAL_CATALOG_APPROVALS.map((cert) => (
-              <div
-                key={cert.id}
-                className={`p-4 border space-y-2 ${
-                  isLight
-                    ? 'bg-[#F8F9FA] border-slate-200'
-                    : 'bg-[#161616] border-white/10'
-                }`}
-              >
-                <div className="flex items-center gap-2 text-[11px] font-mono-num font-semibold text-[#E02E3D]">
-                  <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span dir="ltr">{cert.code}</span>
-                </div>
-                <div
-                  className={`text-xs font-bold leading-snug ${
-                    isLight ? 'text-slate-900' : 'text-white'
-                  }`}
-                >
-                  {language === 'ar' ? cert.titleAr : cert.titleEn}
-                </div>
-                <p
-                  className={`text-[11px] leading-relaxed ${
-                    isLight ? 'text-slate-600' : 'text-white/60'
-                  }`}
-                >
-                  {language === 'ar' ? cert.detailAr : cert.detailEn}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
 

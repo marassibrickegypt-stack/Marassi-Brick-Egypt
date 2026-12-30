@@ -20,28 +20,11 @@ const POSTER_IMAGES = new Set([
   'contacts-logistics-bay',
 ]);
 
-function extractLocalImageBase(src: string): {
-  folder: '/images' | '/images/catalog';
-  base: string;
-  isCatalog: boolean;
-} | null {
-  const catalogMatch = src.match(/^\/images\/catalog\/([a-z0-9-]+)\.(jpg|jpeg|webp)$/i);
-  if (catalogMatch) {
-    return {
-      folder: '/images/catalog',
-      base: catalogMatch[1],
-      isCatalog: true,
-    };
-  }
+function extractLocalImageBase(src: string): string | null {
   const match = src.match(/^\/images\/([a-z0-9-]+)\.(jpg|jpeg|webp)$/i);
   if (!match) return null;
   const base = match[1];
-  if (!LOCAL_RESPONSIVE_IMAGES.has(base)) return null;
-  return {
-    folder: '/images',
-    base,
-    isCatalog: false,
-  };
+  return LOCAL_RESPONSIVE_IMAGES.has(base) ? base : null;
 }
 
 export interface ResponsiveImageProps {
@@ -69,7 +52,7 @@ export function ResponsiveImage({
   fetchPriority,
   ariaHidden,
 }: ResponsiveImageProps) {
-  const resolved = extractLocalImageBase(src);
+  const base = extractLocalImageBase(src);
   const loadingAttr = priority === 'eager' ? 'eager' : 'lazy';
   const decodingAttr = priority === 'eager' ? 'sync' : 'async';
 
@@ -87,22 +70,8 @@ export function ResponsiveImage({
     ...(ariaHidden ? { 'aria-hidden': true as const } : {}),
   };
 
-  if (!resolved) {
+  if (!base) {
     return <img {...imgProps} />;
-  }
-
-  const { folder, base, isCatalog } = resolved;
-  if (isCatalog) {
-    return (
-      <picture className="contents">
-        <source
-          type="image/webp"
-          srcSet={`${folder}/${base}-sm.webp 480w, ${folder}/${base}.webp 720w`}
-          sizes={sizes}
-        />
-        <img {...imgProps} />
-      </picture>
-    );
   }
 
   const isPoster = POSTER_IMAGES.has(base);
@@ -113,12 +82,12 @@ export function ResponsiveImage({
     <picture className="contents">
       <source
         type="image/avif"
-        srcSet={`${folder}/${base}-sm.avif ${smW}w, ${folder}/${base}.avif ${lgW}w`}
+        srcSet={`/images/${base}-sm.avif ${smW}w, /images/${base}.avif ${lgW}w`}
         sizes={sizes}
       />
       <source
         type="image/webp"
-        srcSet={`${folder}/${base}-sm.webp ${smW}w, ${folder}/${base}.webp ${lgW}w`}
+        srcSet={`/images/${base}-sm.webp ${smW}w, /images/${base}.webp ${lgW}w`}
         sizes={sizes}
       />
       <img {...imgProps} />

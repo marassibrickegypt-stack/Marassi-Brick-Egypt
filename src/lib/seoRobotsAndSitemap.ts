@@ -247,7 +247,7 @@ export function validateRobotsTxtConfig(
   }
 
   const pathsToTest = Array.from(
-    new Set(['/', '/about', '/products/solid-brick-12', '/admin', '/api/admin/seo', ...extraTestPaths])
+    new Set(['/', '/about', '/products/solid-standard', '/admin', '/api/admin/seo', ...extraTestPaths])
   );
   const testResults = pathsToTest.map((p) => {
     const res = testUrlAgainstRobots(content, p, 'Googlebot');

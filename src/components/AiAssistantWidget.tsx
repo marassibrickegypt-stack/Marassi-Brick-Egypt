@@ -127,7 +127,7 @@ export function AiAssistantWidget({
   const [qCompany, setQCompany] = useState('');
   const [qLocation, setQLocation] = useState('');
   const [qProductSlug, setQProductSlug] = useState<string>(
-    () => products[0]?.id || 'solid-brick-12'
+    () => products[0]?.id || 'solid-standard'
   );
   const [qAreaSqm, setQAreaSqm] = useState<string>('200');
   const [qNotes, setQNotes] = useState('');

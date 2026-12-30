@@ -1,5 +1,4 @@
 import { UI_COPY } from '../../data/marassiData';
-import { parseTechnicalSpecs } from '../../data/officialCatalog2026';
 import { Reveal } from '../Reveal';
 import { SectionBackgroundMedia } from '../SectionBackgroundMedia';
 import type {
@@ -171,16 +170,7 @@ export function QualitySection({
                 isLight ? 'divide-slate-100' : 'divide-white/5'
               }`}
             >
-              {products.map((item) => {
-                const parsed = parseTechnicalSpecs(item.technicalSpecs);
-                const strengthSpec = parsed.pairs.find((p) => p.key === 'strength')?.value;
-                const standardSpec = parsed.pairs.find((p) => p.key === 'standard')?.value;
-                const strengthDisplay =
-                  strengthSpec ||
-                  (item.strengthMpa > 0
-                    ? `${item.strengthMpa} MPa`
-                    : standardSpec || '—');
-                return (
+              {products.slice(0, 6).map((item) => (
                 <tr
                   key={item.id}
                   onClick={() => onInspectProduct(item.id, item.dbId)}
@@ -204,16 +194,14 @@ export function QualitySection({
                     {item.dimensionsCm}
                   </td>
                   <td dir="ltr" className="py-3 px-4 font-mono-num text-[#E02E3D] font-medium">
-                    {strengthDisplay}
+                    {item.strengthMpa} MPa
                   </td>
                   <td
                     className={`py-3 px-4 font-mono-num ${
                       isLight ? 'text-slate-700' : 'text-white/75'
                     }`}
                   >
-                    {item.priceUnit === 'per_piece'
-                      ? `${item.unitsPerSqm} / ${language === 'ar' ? 'م.ط' : 'm.l'}`
-                      : item.unitsPerSqm}
+                    {item.unitsPerSqm}
                   </td>
                   <td
                     className={`py-3 px-4 font-mono-num ${
@@ -223,8 +211,7 @@ export function QualitySection({
                     {item.unitsPerPallet.toLocaleString()}
                   </td>
                 </tr>
-                );
-              })}
+              ))}
             </tbody>
           </table>
           </div>

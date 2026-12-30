@@ -26,12 +26,331 @@ export const SECTIONS: Array<{ id: SectionId; indexLabel: string; label: { ar: s
   { id: 'contacts', indexLabel: '07', label: { ar: 'تواصل معنا', en: 'Contacts' } },
 ];
 
-import {
-  OFFICIAL_CATALOG_PRODUCTS,
-  seedItemToProductItem,
-} from './officialCatalog2026';
-
-export const PRODUCTS: ProductItem[] = OFFICIAL_CATALOG_PRODUCTS.map(seedItemToProductItem);
+export const PRODUCTS: ProductItem[] = [
+  {
+    id: 'solid-standard',
+    category: 'brick',
+    name: {
+      ar: 'الطوب الإسمنتي الآلي (25 × 12 × 6 سم)',
+      en: 'Automated Cement Bricks (25 × 12 × 6 cm)',
+    },
+    shortName: {
+      ar: 'الطوب الإسمنتي الآلي 25×12×6',
+      en: 'Automated Brick 25×12×6',
+    },
+    dimensionsCm: '25 × 12 × 6 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_1000',
+    unitsPerSqm: 56,
+    unitsPerPallet: 1000,
+    weightKg: 3.1,
+    strengthMpa: 12,
+    image: solidCementBricksImg,
+    description: {
+      ar: 'نقدم لكم الطوب الإسمنتي الآلي المصنّع بأحدث الماكينات الأوتوماتيكية، والذي يتميز بالدقة العالية في الأبعاد والمتانة الفائقة والمقاومة العالية للضغط، مع مخزون ضخم جاهز للتسليم في أسرع وقت.',
+      en: 'Automated cement bricks manufactured with the latest automatic machines, featuring high precision dimensions, superior durability, high compression resistance, and consistent quality with large stock ready for delivery.',
+    },
+    applications: {
+      ar: 'المشاريع السكنية · المشاريع التجارية · المستودعات والمخازن · المشاريع الكبرى',
+      en: 'Residential Projects · Commercial Projects · Warehouses & Storage · Major Projects',
+    },
+    technicalSpecs:
+      'Main Size: 25 × 12 × 6 cm (250 × 120 × 60 mm) | Precise & consistent dimensions | High compression resistance | Standards compliant & consistent quality | Large stock ready for delivery',
+    stockStatus: 'In Stock',
+  },
+  {
+    id: 'solid-heavy',
+    category: 'brick',
+    name: {
+      ar: 'طوب أسمنتي مصمت فائق الإجهاد',
+      en: 'Heavy-Duty Solid Brick (18 MPa)',
+    },
+    shortName: {
+      ar: 'طوب مصمت فائق الإجهاد',
+      en: 'Heavy Solid 18 MPa',
+    },
+    dimensionsCm: '25 × 12 × 6 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_1000',
+    unitsPerSqm: 56,
+    unitsPerPallet: 1000,
+    weightKg: 3.4,
+    strengthMpa: 18,
+    image: solidCementBricksImg,
+    description: {
+      ar: 'تركيبة خرسانية مدعمة بركام البازلت والجرانيت لتحمل الأحمال الإنشائية القصوى ومقاومة الأملاح والرطوبة الساحلية.',
+      en: 'Basalt-reinforced concrete mix formulated for extreme structural loads and superior coastal salt-resistance.',
+    },
+    applications: {
+      ar: 'الأبراج السكنية · المنشآت الصناعية · غرف التفتيش',
+      en: 'High-Rise Cores · Industrial Plants · Infrastructure',
+    },
+  },
+  {
+    id: 'solid-double',
+    category: 'brick',
+    name: {
+      ar: 'طوب أسمنتي مصمت دوبل',
+      en: 'Double-Height Solid Brick',
+    },
+    shortName: {
+      ar: 'طوب مصمت دوبل 12 سم',
+      en: 'Double Solid 25×12×12',
+    },
+    dimensionsCm: '25 × 12 × 12 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_1000',
+    unitsPerSqm: 28,
+    unitsPerPallet: 500,
+    weightKg: 6.1,
+    strengthMpa: 15,
+    image: solidCementBricksImg,
+    description: {
+      ar: 'يوفر حتى 35% من استهلاك المونة وساعات البناء في الموقع مع ثبات هندسي ومقاسات دقيقة بالليزر.',
+      en: 'Cuts mortar consumption and masonry labor time by up to 35% while maintaining laser-accurate dimensional tolerances.',
+    },
+    applications: {
+      ar: 'الأسوار الخارجية · المباني السريعة · البدرومات',
+      en: 'Perimeter Walls · Rapid Masonry · Basements',
+    },
+  },
+  {
+    id: 'hollow-20',
+    category: 'block',
+    name: {
+      ar: 'بلوك أسمنتي مفرغ إنشائي 20 سم',
+      en: 'Structural Hollow Block 20 cm',
+    },
+    shortName: {
+      ar: 'بلوك مفرغ 40×20×20',
+      en: 'Hollow Block 40×20×20',
+    },
+    dimensionsCm: '40 × 20 × 20 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_1000',
+    unitsPerSqm: 12.5,
+    unitsPerPallet: 120,
+    weightKg: 17.5,
+    strengthMpa: 7.5,
+    image: hollowConcreteBlocksImg,
+    description: {
+      ar: 'بلوك خرساني مفرغ بثلاث فتحات للعزل الحراري وتقليل الأحمال الميتة على الهياكل الخرسانية.',
+      en: 'Three-core structural hollow concrete block optimizing thermal insulation while reducing dead structural loads.',
+    },
+    applications: {
+      ar: 'الواجهات الخارجية · الأسوار · المنشآت التجارية',
+      en: 'Exterior Envelopes · Commercial Shells · Boundary Walls',
+    },
+  },
+  {
+    id: 'hollow-12',
+    category: 'block',
+    name: {
+      ar: 'بلوك أسمنتي مفرغ قواطيع 12 سم',
+      en: 'Partition Hollow Block 12 cm',
+    },
+    shortName: {
+      ar: 'بلوك قواطيع 40×12×20',
+      en: 'Partition Block 40×12×20',
+    },
+    dimensionsCm: '40 × 12 × 20 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_1000',
+    unitsPerSqm: 12.5,
+    unitsPerPallet: 180,
+    weightKg: 11.2,
+    strengthMpa: 6.0,
+    image: hollowConcreteBlocksImg,
+    description: {
+      ar: 'خيار اقتصادي فائق الدقة للقواطيع الداخلية بسطح ناعم يقلل سماكة المحارة والتشطيبات.',
+      en: 'Precision-molded interior partition block with uniform face texture that minimizes plaster thickness.',
+    },
+    applications: {
+      ar: 'القواطيع الداخلية · الفنادق · الوحدات الإدارية',
+      en: 'Interior Partitions · Hospitality · Office Towers',
+    },
+  },
+  {
+    id: 'thermal-block',
+    category: 'block',
+    name: {
+      ar: 'بلوك خرساني عازل للحرارة والصوت',
+      en: 'Insulated Thermal Concrete Block',
+    },
+    shortName: {
+      ar: 'بلوك عازل حراري 20 سم',
+      en: 'Thermal Block 40×20×20',
+    },
+    dimensionsCm: '40 × 20 × 20 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_1000',
+    unitsPerSqm: 12.5,
+    unitsPerPallet: 120,
+    weightKg: 15.0,
+    strengthMpa: 7.0,
+    image: hollowConcreteBlocksImg,
+    description: {
+      ar: 'مزود بحشو فوم عازل مدمج يخفض انتقال الحرارة بنسبة تتجاوز 45% في القرى السياحية بالساحل الشمالي.',
+      en: 'Integrated high-density insulation core reducing thermal transfer by over 45% in coastal resort developments.',
+    },
+    applications: {
+      ar: 'الفيلات الساحلية · المباني الخضراء · المنتجعات',
+      en: 'Coastal Villas · Green Buildings · Resort Suites',
+    },
+  },
+  {
+    id: 'interlock-i-6',
+    category: 'interlock',
+    name: {
+      ar: 'إنترلوك حرف I سُمك 6 سم',
+      en: 'I-Shape Interlock Paver 6 cm',
+    },
+    shortName: {
+      ar: 'إنترلوك I سُمك 6 سم',
+      en: 'I-Shape Interlock 6cm',
+    },
+    dimensionsCm: '20 × 16.5 × 6 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_sqm',
+    unitsPerSqm: 35,
+    unitsPerPallet: 420,
+    weightKg: 3.6,
+    strengthMpa: 40,
+    image: interlockPaversImg,
+    description: {
+      ar: 'بلاط إنترلوك متداخل مقاوم للاحتكاك بألوان رمادي وأحمر طوبي وأسود ثابتة بالأكاسيد الألمانية.',
+      en: 'High-abrasion interlocking pavers pigmented with UV-stable German iron oxides in charcoal, crimson, and natural grey.',
+    },
+    applications: {
+      ar: 'المشايات · الساحات · مواقف السيارات الخفيفة',
+      en: 'Walkways · Plazas · Light Vehicle Parking',
+    },
+  },
+  {
+    id: 'interlock-uni-8',
+    category: 'interlock',
+    name: {
+      ar: 'إنترلوك يوني للخدمة الشاقة 8 سم',
+      en: 'Uni-Paver Heavy Duty 8 cm',
+    },
+    shortName: {
+      ar: 'إنترلوك يوني 8 سم',
+      en: 'Uni-Paver Heavy 8cm',
+    },
+    dimensionsCm: '22.5 × 11.25 × 8 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_sqm',
+    unitsPerSqm: 40,
+    unitsPerPallet: 360,
+    weightKg: 4.5,
+    strengthMpa: 45,
+    image: interlockPaversImg,
+    description: {
+      ar: 'مصمم خصيصاً لأحمال الشاحنات الثقيلة، الساحات اللوجستية، ومحاور الطرق الرئيسية بإجهاد كسر 45 ميجاباسكال.',
+      en: 'Engineered for heavy axle loads, container yards, and logistics corridors with 45 MPa compressive strength.',
+    },
+    applications: {
+      ar: 'المناطق اللوجستية · الموانئ · طرق الشاحنات',
+      en: 'Logistics Yards · Ports · Heavy Truck Roads',
+    },
+  },
+  {
+    id: 'interlock-holland',
+    category: 'interlock',
+    name: {
+      ar: 'إنترلوك هولاند مستطيل معماري',
+      en: 'Holland Architectural Paver',
+    },
+    shortName: {
+      ar: 'إنترلوك هولاند 6 سم',
+      en: 'Holland Paver 20×10×6',
+    },
+    dimensionsCm: '20 × 10 × 6 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_sqm',
+    unitsPerSqm: 50,
+    unitsPerPallet: 500,
+    weightKg: 2.7,
+    strengthMpa: 38,
+    image: interlockPaversImg,
+    description: {
+      ar: 'تصميم أوروبي كلاسيكي يسمح بتركيب أنماط هندسية متنوعة (عظم السمكة / شبكي) للمنتجعات والفيلات.',
+      en: 'Classic rectangular architectural paver enabling herringbone and basketweave patterns for luxury resorts and villas.',
+    },
+    applications: {
+      ar: 'القرى السياحية · الممرات الفندقية · الحدائق',
+      en: 'Coastal Resorts · Hotel Promenades · Landscapes',
+    },
+  },
+  {
+    id: 'curbstone-road',
+    category: 'curbstone',
+    name: {
+      ar: 'بلدورات طرق وحدائق خرسانية مسبقة الصب',
+      en: 'Precast Highway & Garden Curbstones',
+    },
+    shortName: {
+      ar: 'بلدورات طرق 50×30×15',
+      en: 'Curbstone 50×30×15',
+    },
+    dimensionsCm: '50 × 30 × 15 cm',
+    priceLabel: {
+      ar: '',
+      en: '',
+    },
+    unitPriceEgp: 0,
+    priceUnit: 'per_piece',
+    unitsPerSqm: 2,
+    unitsPerPallet: 32,
+    weightKg: 48.0,
+    strengthMpa: 32,
+    image: concreteCurbstonesImg,
+    description: {
+      ar: 'بلدورات طرق وحدائق بحواف مشطوفة بدقة عالية لمقاومة الصدمات وتحديد الأرصفة والجزر الوسطى.',
+      en: 'Precision-chamfered concrete kerbs designed for impact resistance along highways, medians, and landscaped walkways.',
+    },
+    applications: {
+      ar: 'الطرق الرئيسية · الأرصفة · الجزر الوسطى',
+      en: 'Highways · Sidewalk Borders · Road Medians',
+    },
+  },
+];
 
 export const MANUFACTURING_PILLARS: Array<{
   num: string;

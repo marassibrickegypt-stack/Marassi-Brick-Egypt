@@ -1,5 +1,4 @@
 import type { Request } from 'express';
-import { resolveProductSlug } from '../data/officialCatalog2026.ts';
 import {
   extractOnPagePayloadFromRow,
   parseBreadcrumbs,
@@ -261,10 +260,9 @@ export function isKnownPublicRoute(
     return true;
   }
   if (clean.startsWith('/products/')) {
-    const rawSlug = decodeURIComponent(clean.slice('/products/'.length));
-    const slug = resolveProductSlug(rawSlug);
+    const slug = decodeURIComponent(clean.slice('/products/'.length));
     return (
-      siteData.products.some((p) => p.slug === slug || p.slug === rawSlug) ||
+      siteData.products.some((p) => p.slug === slug) ||
       siteData.seo.some((s) => s.routePath === `/products/${slug}` || s.routePath === clean)
     );
   }
@@ -449,9 +447,8 @@ export function resolveSeoForRequest(
 
   // /products/:slug
   if (rawPath.startsWith('/products/')) {
-    const rawSlug = decodeURIComponent(rawPath.slice('/products/'.length));
-    const slug = resolveProductSlug(rawSlug);
-    const product = siteData.products.find((p) => p.slug === slug || p.slug === rawSlug);
+    const slug = decodeURIComponent(rawPath.slice('/products/'.length));
+    const product = siteData.products.find((p) => p.slug === slug);
     const productRow = siteData.seo.find(
       (s) => s.routePath === `/products/${slug}` || s.routePath === rawPath
     );
